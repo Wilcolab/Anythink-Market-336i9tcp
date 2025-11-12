@@ -94,7 +94,17 @@ describe('Arithmetic', function () {
     });
 
 // TODO: Challenge #1
- 
+    // Write a unit test for the add function
+    describe('Addition', function () {
+        it('adds two positive integers', function (done) {
+            request.get('/arithmetic?operation=add&operand1=21&operand2=21')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 42 });
+                    done();
+                });
+        });
+    });
 
     describe('Multiplication', function () {
         it('multiplies two positive integers', function (done) {
